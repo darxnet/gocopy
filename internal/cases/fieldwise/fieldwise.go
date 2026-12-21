@@ -50,6 +50,11 @@ type Tree []Tree
 // Index contains itself too, as a map value.
 type Index map[string][]Index
 
+// Misspelled has a tag gocopy does not know: it must not copy the lock.
+type Misspelled struct {
+	Mu sync.Mutex `copy:"- "`
+}
+
 // Recursive and RecursiveMap are here for the error path of Generate.
 type Recursive struct {
 	T Tree
