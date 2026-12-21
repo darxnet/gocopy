@@ -140,6 +140,7 @@ func TestGenerateErrors(t *testing.T) {
 		{pkg: bulk, typeName: "Missing", want: "not found"},
 		{pkg: bulk, typeName: "NotAStruct", want: "not a struct"},
 		{pkg: fieldwise, typeName: "Untagged", want: "holds a lock"},
+		{pkg: fieldwise, typeName: "Misspelled", want: `field Misspelled.Mu: unknown tag copy:"- "`},
 		{pkg: fieldwise, typeName: "Recursive", want: "type Tree contains itself"},
 		{pkg: fieldwise, typeName: "RecursiveMap", want: "type Index contains itself"},
 	}

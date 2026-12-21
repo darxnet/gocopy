@@ -80,6 +80,8 @@ Struct tags change the treatment of a field:
 | `copy:"shallow"` | assigned as it is, even if it is a slice or a map — on purpose, and visibly |
 | `copy:"clone"` | `dst.F = src.F.Clone()` for a type with a method `Clone()` returning its own type, like `*tls.Config` or `http.Header`; a nil src gives nil (a type parameter's Clone is called whatever the value) |
 
+Any other value, even with a stray space, stops the generation with an error.
+
 A field holding a lock **must** carry one of the two tags. A lock is what
 `go vet` copylocks calls one — a type whose pointer is a `sync.Locker` while
 the value is not, so a custom `noCopy` counts — and any other `sync` or

@@ -212,6 +212,14 @@ func (g *generator) deepCode(f *types.Var, tag string) (d deepField, deep bool, 
 		d.Direct = d.Copy
 
 		return d, true, nil
+
+	case "":
+		// no tag: a deep copy, below
+
+	default:
+		// A misspelled tag ("- " or " shallow") would otherwise give a deep
+		// copy, or copy a lock the tag was meant to keep.
+		return d, false, fmt.Errorf("unknown tag copy:%q: want copy:\"-\", copy:\"shallow\" or copy:\"clone\"", tag)
 	}
 
 	code, err := g.copyCode("dst."+name, "src."+name, f.Type(), 0, false)
